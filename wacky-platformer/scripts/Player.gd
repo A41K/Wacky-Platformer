@@ -132,15 +132,16 @@ func respawn() -> void:
 	CoyoteTimer.stop()
 	JumpBufferTimer.stop()
 
-var jump_height: float = -400.0
-var gravity: float = 20.0
-const max_gravity: float = 18
+var jump_height: float = -275.0
+var gravity: float = 16.0
+const max_gravity: float = 14
 
 var is_wall_sticking: bool = false
+var ledge_hop_used: bool = false
 
-const max_speed: float = 300
-const acceleration: float = 16
-const friction: float = 20
+const max_speed: float = 225
+const acceleration: float = 12
+const friction: float = 14
 
 func _physics_process(delta: float) -> void:
 	var x_input: float = Input.get_action_strength("right") - Input.get_action_strength("left")
@@ -153,6 +154,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		coyote_time_activated = false
 		gravity = lerp(gravity, 12.0, 12.0 * delta)
+		ledge_hop_used = false
 	elif not is_wall_sticking:
 		if CoyoteTimer.is_stopped() and !coyote_time_activated:
 			CoyoteTimer.start()
@@ -183,11 +185,13 @@ func _physics_process(delta: float) -> void:
 			if head_collision[2]:
 				global_position.x -= 1.75
 	
-	if velocity.y > -30 and velocity.x < -5 and abs(velocity.x) > 3:
-		if $Left_LedgeHop.is_colliding() and !$Left_LedgeHop2.is_colliding() and velocity.x < 0:
-			velocity.y += jump_height/3.25
-		if $Right_LedgeHop.is_colliding() and !$Right_LedgeHop2.is_colliding() and velocity.x > 0:
-			velocity.y += jump_height/3.25
+	if velocity.y > -30 and abs(velocity.x) > 5 and not ledge_hop_used:
+		if velocity.x < 0 and $Left_LedgeHop.is_colliding() and !$Left_LedgeHop2.is_colliding():
+			velocity.y += jump_height / 3.25
+			ledge_hop_used = true
+		elif velocity.x > 0 and $Right_LedgeHop.is_colliding() and !$Right_LedgeHop2.is_colliding():
+			velocity.y += jump_height / 3.25
+			ledge_hop_used = true
 	
 	if not is_wall_sticking:
 		velocity.y += gravity

@@ -2,6 +2,9 @@ extends Node
 
 var respawn_position: Vector2
 var has_respawn_point: bool = false
+var apples: int = 0
+
+signal apples_changed(count: int)
 
 func set_respawn_point(position: Vector2) -> void:
 	respawn_position = position
@@ -14,3 +17,7 @@ func get_respawn_point(default_position: Vector2) -> Vector2:
 
 func clear_respawn_point() -> void:
 	has_respawn_point = false
+
+func add_apple() -> void:
+	apples += 1
+	apples_changed.emit(apples)
