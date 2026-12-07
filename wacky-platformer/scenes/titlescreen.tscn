@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bwg3bqf2qex0r"]
+
+[ext_resource type="Script" uid="uid://dtlnnkma5qh5w" path="res://scripts/mainscene.gd" id="1_hm37i"]
+[ext_resource type="Texture2D" uid="uid://cp225hgtjvc1m" path="res://assets/Blue.png" id="2_4c2fu"]
+[ext_resource type="Texture2D" uid="uid://cl72urumj802o" path="res://assets/Yellow.png" id="3_mo382"]
+[ext_resource type="Texture2D" uid="uid://b8nyf2gfcd0bq" path="res://assets/Gray.png" id="4_nshjd"]
+[ext_resource type="Texture2D" uid="uid://bxtgleavc01y0" path="res://assets/Green.png" id="5_mo382"]
+
+[sub_resource type="FontVariation" id="FontVariation_nshjd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[node name="Mainscene" type="Control" unique_id=1580914737]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_hm37i")
+
+[node name="Label" type="Label" parent="." unique_id=238202683]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1.0
+offset_top = 257.0
+offset_right = 1206.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_nshjd")
+theme_override_font_sizes/font_size = 48
+text = "Wacky Platformer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="." unique_id=1636725583]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 377.0
+offset_right = 676.0
+offset_bottom = 430.0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_13qdw")
+text = "Play"
+
+[node name="Blue" type="Parallax2D" parent="." unique_id=651764747]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Blue" unique_id=173735558]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(39, -1)
+texture = ExtResource("2_4c2fu")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Yellow" type="Parallax2D" parent="." unique_id=1405296939]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Yellow" unique_id=358304495]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(336, -1)
+texture = ExtResource("3_mo382")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Gray" type="Parallax2D" parent="." unique_id=1090297779]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gray" unique_id=1222354985]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(631, -1)
+texture = ExtResource("4_nshjd")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Green" type="Parallax2D" parent="." unique_id=2110396111]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Green" unique_id=700865692]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(950, -1)
+texture = ExtResource("5_mo382")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Label2" type="Label" parent="." unique_id=1847692325]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = 684.0
+offset_right = 1195.0
+offset_bottom = 718.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_nshjd")
+theme_override_font_sizes/font_size = 24
+text = "Made by A41K"
+horizontal_alignment = 2
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
