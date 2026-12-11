@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://pqlffnmu33if" path="res://scripts/Player.gd" id="1_rus8k"]
 [ext_resource type="Texture2D" uid="uid://sjwh7lmnb0v0" path="res://icon.svg" id="2_5xbjy"]
 [ext_resource type="Texture2D" uid="uid://3il0m8gatfsg" path="res://assets/Terrain (16x16).png" id="3_4nkto"]
+[ext_resource type="FontFile" uid="uid://gd4hhxupcxf5" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_d5akn"]
 [ext_resource type="Script" uid="uid://cqcnrpc7losni" path="res://scripts/death_zone.gd" id="4_5xbjy"]
 [ext_resource type="Script" uid="uid://b1r65xtkilrwf" path="res://scripts/barrier.gd" id="5_4nkto"]
 [ext_resource type="Script" uid="uid://esxks4ailg1l" path="res://scripts/apple.gd" id="6_pa8r4"]
@@ -23,8 +24,9 @@
 [ext_resource type="Script" uid="uid://cclhlxnrq1084" path="res://scripts/bars.gd" id="21_tr1x6"]
 [ext_resource type="Texture2D" uid="uid://cvhiupuf0e4n6" path="res://assets/Bars.png" id="22_d5akn"]
 
-[sub_resource type="FontVariation" id="FontVariation_hm37i"]
-baseline_offset = 0.095
+[sub_resource type="FontVariation" id="FontVariation_v6ms7"]
+base_font = ExtResource("3_d5akn")
+baseline_offset = 0.19
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fcfvj"]
 size = Vector2(29, 29)
@@ -875,7 +877,7 @@ theme_override_colors/font_outline_color = Color(0.16862746, 0.16862746, 0.22745
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("FontVariation_hm37i")
+theme_override_fonts/font = SubResource("FontVariation_v6ms7")
 theme_override_font_sizes/font_size = 30
 text = "0"
 horizontal_alignment = 1

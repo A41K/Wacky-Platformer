@@ -2,12 +2,21 @@ extends StaticBody2D
 
 func _ready() -> void:
 	GameController.apples_changed.connect(_on_apples_changed)
+	_check_on_load.call_deferred()
+
+func _all_apples_collected() -> bool:
+	var apples: Array[Node] = get_tree().get_nodes_in_group("apple")
+	if apples.is_empty():
+		return false
+	return apples.all(func(apple: Node) -> bool: return apple.collected)
+
+func _check_on_load() -> void:
+	if _all_apples_collected():
+		GameController.apples_changed.disconnect(_on_apples_changed)
+		queue_free()
 
 func _on_apples_changed(_count: int) -> void:
-	var all_collected: bool = get_tree().get_nodes_in_group("apple").all(
-		func(apple: Node) -> bool: return apple.collected
-	)
-	if all_collected:
+	if _all_apples_collected():
 		_open()
 
 func _open() -> void:

@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://db7saj3r1hg6l"]
+
+[ext_resource type="FontFile" uid="uid://gd4hhxupcxf5" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_3shnc"]
+[ext_resource type="Script" uid="uid://cpgyshciltlc4" path="res://scripts/level_select.gd" id="1_p0wlc"]
+[ext_resource type="Texture2D" uid="uid://cp225hgtjvc1m" path="res://assets/Blue.png" id="3_r77uv"]
+[ext_resource type="Texture2D" uid="uid://cl72urumj802o" path="res://assets/Yellow.png" id="4_4nqmc"]
+[ext_resource type="Texture2D" uid="uid://b8nyf2gfcd0bq" path="res://assets/Gray.png" id="5_7plkq"]
+[ext_resource type="Texture2D" uid="uid://bxtgleavc01y0" path="res://assets/Green.png" id="6_ckc44"]
+
+[node name="LevelSelect" type="Control" unique_id=2113072836]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_p0wlc")
+
+[node name="Label" type="Label" parent="." unique_id=2081698664]
+layout_mode = 0
+offset_top = 31.0
+offset_right = 1201.0
+offset_bottom = 119.0
+theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 64
+text = "Levels"
+horizontal_alignment = 1
+
+[node name="lvl1" type="Button" parent="." unique_id=440791352]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 148.0
+offset_right = 534.0
+offset_bottom = 258.0
+theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 32
+text = "Level
+1"
+
+[node name="lvl2" type="Button" parent="." unique_id=1394035705]
+layout_mode = 0
+offset_left = 626.0
+offset_top = 148.0
+offset_right = 748.0
+offset_bottom = 258.0
+theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 32
+text = "Level
+2"
+
+[node name="Blue" type="Parallax2D" parent="." unique_id=1639923165]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Blue" unique_id=2144456936]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(39, -1)
+texture = ExtResource("3_r77uv")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Yellow" type="Parallax2D" parent="." unique_id=183389166]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Yellow" unique_id=968881540]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(336, -1)
+texture = ExtResource("4_4nqmc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Gray" type="Parallax2D" parent="." unique_id=887396947]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gray" unique_id=1226085307]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(631, -1)
+texture = ExtResource("5_7plkq")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Green" type="Parallax2D" parent="." unique_id=85460848]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Green" unique_id=808578703]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(950, -1)
+texture = ExtResource("6_ckc44")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Back" type="Button" parent="." unique_id=945471089]
+layout_mode = 0
+offset_left = 1079.0
+offset_top = 670.0
+offset_right = 1201.0
+offset_bottom = 719.0
+theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[connection signal="pressed" from="lvl1" to="." method="_on_lvl_1_pressed"]
+[connection signal="pressed" from="lvl2" to="." method="_on_lvl_2_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

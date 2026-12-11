@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cl72urumj802o" path="res://assets/Yellow.png" id="1_b4j7a"]
 [ext_resource type="Texture2D" uid="uid://dh2kqlyak82d5" path="res://assets/new_atlas_texture.tres" id="2_wo48x"]
+[ext_resource type="FontFile" uid="uid://gd4hhxupcxf5" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_1sb0y"]
 [ext_resource type="Script" uid="uid://eximqub7ykpa" path="res://scripts/Counter.gd" id="3_y0kc7"]
 [ext_resource type="Script" uid="uid://pqlffnmu33if" path="res://scripts/Player.gd" id="4_ne2mo"]
 [ext_resource type="Texture2D" uid="uid://sjwh7lmnb0v0" path="res://icon.svg" id="5_6cvei"]
@@ -17,13 +18,14 @@
 [ext_resource type="Texture2D" uid="uid://dj1o7wa225hks" path="res://assets/YSNBH_text.png" id="15_1sb0y"]
 [ext_resource type="Script" uid="uid://o2ifpshfq3ls" path="res://scripts/banana.gd" id="16_vhnap"]
 [ext_resource type="Texture2D" uid="uid://hj7hjl6ajpw3" path="res://assets/Bananas.png" id="17_vwfin"]
-[ext_resource type="Script" uid="uid://bdnaxw5ij8fcj" path="res://scripts/level_1.gd" id="18_63d2t"]
+[ext_resource type="Script" uid="uid://p0eacnp17fn8" path="res://scripts/level_2.gd" id="19_1sb0y"]
 [ext_resource type="Texture2D" uid="uid://bth1hd6e2lttf" path="res://assets/Flag.png" id="19_va6c3"]
 [ext_resource type="Script" uid="uid://cclhlxnrq1084" path="res://scripts/bars.gd" id="20_pc3at"]
 [ext_resource type="Texture2D" uid="uid://cvhiupuf0e4n6" path="res://assets/Bars.png" id="21_bgibu"]
 
 [sub_resource type="FontVariation" id="FontVariation_que50"]
-baseline_offset = 0.095
+base_font = ExtResource("3_1sb0y")
+baseline_offset = 0.19
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hey2k"]
 size = Vector2(29, 29)
@@ -539,7 +541,7 @@ theme_override_constants/outline_size = 10
 theme_override_fonts/font = SubResource("FontVariation_que50")
 theme_override_font_sizes/font_size = 30
 text = "0"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("3_y0kc7")
 
@@ -1056,7 +1058,7 @@ shape = SubResource("RectangleShape2D_7egwj")
 
 [node name="Finish Flag" type="Area2D" parent="." unique_id=879751637]
 position = Vector2(1081, 451)
-script = ExtResource("18_63d2t")
+script = ExtResource("19_1sb0y")
 
 [node name="Sprite2D" type="Sprite2D" parent="Finish Flag" unique_id=747895584]
 texture_filter = 1
