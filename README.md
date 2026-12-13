@@ -7,7 +7,6 @@ A 2D platformer made with Godot. Jump and wall-slide through the levels and coll
 - collectible apples to finish the levels
 - level select screen that shows which levels you've finished
 - progress saves automatically (exe and web)
-- touch controls on mobile
 
 # Controls
 - MOVE: left / right
