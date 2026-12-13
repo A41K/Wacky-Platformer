@@ -15,7 +15,21 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 corner_detail = 6
 
-[sub_resource type="FontVariation" id="FontVariation_nshjd"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1sb0y"]
+bg_color = Color(0.4817897, 0.4817894, 0.48178947, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6ms7"]
+bg_color = Color(0.2051174, 0.20511746, 0.20511732, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
 
 [node name="Mainscene" type="Control" unique_id=1580914737]
 layout_mode = 3
@@ -54,6 +68,8 @@ offset_bottom = 419.0
 theme_override_fonts/font = ExtResource("2_v6ms7")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_13qdw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1sb0y")
+theme_override_styles/hover = SubResource("StyleBoxFlat_v6ms7")
 text = "Play"
 
 [node name="Blue" type="Parallax2D" parent="." unique_id=651764747]
@@ -149,9 +165,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 1769.0
+offset_left = 1780.5
 offset_top = 329.0
-offset_right = 2073.0
+offset_right = 2087.5
 offset_bottom = 396.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -159,7 +175,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_constants/outline_size = 10
-theme_override_fonts/font = SubResource("FontVariation_nshjd")
+theme_override_fonts/font = ExtResource("2_v6ms7")
 theme_override_font_sizes/font_size = 32
 text = "Wacky Platformer"
 horizontal_alignment = 1
@@ -179,7 +195,7 @@ region_rect = Rect2(0, 0, 300, 720)
 z_index = -1
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(1839, 71)
+position = Vector2(1829, 69)
 texture = ExtResource("3_mo382")
 centered = false
 region_enabled = true
@@ -189,7 +205,7 @@ region_rect = Rect2(0, 0, 300, 720)
 z_index = -1
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(1915, 70)
+position = Vector2(1893, 72)
 texture = ExtResource("4_nshjd")
 centered = false
 region_enabled = true
@@ -199,7 +215,7 @@ region_rect = Rect2(0, 0, 300, 720)
 z_index = -1
 texture_filter = 1
 texture_repeat = 2
-position = Vector2(1995, 67)
+position = Vector2(1956, 63)
 texture = ExtResource("5_mo382")
 centered = false
 region_enabled = true

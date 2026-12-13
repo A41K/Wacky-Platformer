@@ -7,6 +7,57 @@
 [ext_resource type="Texture2D" uid="uid://b8nyf2gfcd0bq" path="res://assets/Gray.png" id="5_7plkq"]
 [ext_resource type="Texture2D" uid="uid://bxtgleavc01y0" path="res://assets/Green.png" id="6_ckc44"]
 
+[sub_resource type="FontVariation" id="FontVariation_r77uv"]
+base_font = ExtResource("1_3shnc")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6ms7"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r77uv"]
+bg_color = Color(0.17641908, 0.17641911, 0.17641899, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84han"]
+bg_color = Color(0.7162962, 0.71629626, 0.7162961, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rpvs4"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4nqmc"]
+bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ejck"]
+bg_color = Color(0.7176471, 0.7176471, 0.7176471, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
 [node name="LevelSelect" type="Control" unique_id=2113072836]
 layout_mode = 3
 anchors_preset = 0
@@ -17,7 +68,10 @@ layout_mode = 0
 offset_top = 31.0
 offset_right = 1201.0
 offset_bottom = 119.0
-theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_r77uv")
 theme_override_font_sizes/font_size = 64
 text = "Levels"
 horizontal_alignment = 1
@@ -30,6 +84,9 @@ offset_right = 534.0
 offset_bottom = 258.0
 theme_override_fonts/font = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_v6ms7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_r77uv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_84han")
 text = "Level
 1"
 
@@ -41,6 +98,9 @@ offset_right = 748.0
 offset_bottom = 258.0
 theme_override_fonts/font = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rpvs4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4nqmc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6ejck")
 text = "Level
 2"
 
