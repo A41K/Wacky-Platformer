@@ -2,17 +2,22 @@ extends Control
 
 @onready var lvl1: Button = $lvl1
 @onready var lvl2: Button = $lvl2
+@onready var lvl3: Button = $lvl3
 
 func _ready() -> void:
 	print("[LevelSelect] completed: ", SaveState.completed_levels)
 	_mark_if_completed(lvl1, "level_1")
 	_mark_if_completed(lvl2, "level_2")
+	_mark_if_completed(lvl3, "level_3")
 
 func _on_lvl_1_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_1.tscn")
 
 func _on_lvl_2_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_2.tscn")
+
+func _on_lvl_3_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/level_3.tscn")
 
 func _mark_if_completed(button: Button, level_id: String) -> void:
 	if not SaveState.is_level_completed(level_id):

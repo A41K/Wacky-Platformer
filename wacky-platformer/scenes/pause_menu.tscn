@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://b4ujnfs5jasig"]
+
+[ext_resource type="FontFile" uid="uid://gd4hhxupcxf5" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="1_font"]
+[ext_resource type="Script" uid="uid://byltgrq7kgrcq" path="res://scripts/pause_menu.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1065391537]
+process_mode = 3
+layer = 50
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=2143954116]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1374269900]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Center" unique_id=534873399]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Buttons" unique_id=488449662]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 64
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Center/Buttons" unique_id=1901414935]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/hover = SubResource("hover")
+text = "Resume"
+
+[node name="MainMenu" type="Button" parent="Center/Buttons" unique_id=2008815958]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/hover = SubResource("hover")
+text = "Main menu"
+
+[node name="Quit" type="Button" parent="Center/Buttons" unique_id=864157540]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 52)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("normal")
+theme_override_styles/pressed = SubResource("pressed")
+theme_override_styles/hover = SubResource("hover")
+text = "Quit game"

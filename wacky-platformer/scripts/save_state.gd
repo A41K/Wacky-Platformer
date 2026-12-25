@@ -21,6 +21,13 @@ func is_level_completed(level_id: String) -> bool:
 func is_apple_collected(apple_id: String) -> bool:
 	return collected_apples.has(apple_id)
 
+func apples_in_level(level_name: String) -> int:
+	var count: int = 0
+	for id: String in collected_apples:
+		if id.get_slice(":", 0) == level_name:
+			count += 1
+	return count
+
 func collect_apple(apple_id: String) -> void:
 	if collected_apples.has(apple_id):
 		return

@@ -27,9 +27,20 @@ func get_respawn_point(default_position: Vector2) -> Vector2:
 func clear_respawn_point() -> void:
 	has_respawn_point = false
 
+func level_name_of(node: Node) -> String:
+	var top: Node = node
+	while top.get_parent() != null and top.get_parent() != get_tree().root:
+		top = top.get_parent()
+	return top.scene_file_path.get_file().get_basename()
+
+func apples_in_level(level_name: String) -> int:
+	return SaveState.apples_in_level(level_name)
+
 func add_apple(apple_id: String) -> void:
+	if SaveState.is_apple_collected(apple_id):
+		return
 	SaveState.collect_apple(apple_id)
-	apples_changed.emit(apples)
+	apples_changed.emit(SaveState.apples_in_level(apple_id.get_slice(":", 0)))
 
 func add_banana() -> void:
 	banana += 1

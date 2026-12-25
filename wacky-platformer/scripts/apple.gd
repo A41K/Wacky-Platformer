@@ -12,7 +12,7 @@ func _ready() -> void:
 	if SaveState.is_apple_collected(apple_id):
 		collected = true
 		set_deferred("monitoring", false)
-		hide()
+		sprite.play("default")
 		return
 
 	body_entered.connect(_on_body_entered)

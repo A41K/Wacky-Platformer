@@ -899,7 +899,7 @@ position = Vector2(385.508, 396.508)
 shape = SubResource("RectangleShape2D_fcfvj")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=708555773]
-position = Vector2(390.008, 386.008)
+position = Vector2(386, 386)
 zoom = Vector2(2.5, 2.5)
 
 [node name="CoyoteTimer" type="Timer" parent="Player" unique_id=814678908]

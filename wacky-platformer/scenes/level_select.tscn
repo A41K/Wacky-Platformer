@@ -27,7 +27,7 @@ corner_radius_bottom_left = 10
 corner_detail = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_84han"]
-bg_color = Color(0.7162962, 0.71629626, 0.7162961, 1)
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -51,7 +51,31 @@ corner_radius_bottom_left = 10
 corner_detail = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6ejck"]
-bg_color = Color(0.7176471, 0.7176471, 0.7176471, 1)
+bg_color = Color(0.23921569, 0.23921569, 0.23921569, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7plkq"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ckc44"]
+bg_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o2xx4"]
+bg_color = Color(0.23753929, 0.23753908, 0.23753902, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -63,13 +87,79 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_p0wlc")
 
+[node name="BG" type="Node" parent="." unique_id=1326601190]
+
+[node name="Blue" type="Parallax2D" parent="BG" unique_id=2037344723]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Blue" unique_id=250953270]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(29, -1)
+texture = ExtResource("3_r77uv")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Yellow" type="Parallax2D" parent="BG" unique_id=1539717007]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Yellow" unique_id=495342447]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(326, -1)
+texture = ExtResource("4_4nqmc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Gray" type="Parallax2D" parent="BG" unique_id=523093432]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Gray" unique_id=155495211]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(621, -1)
+texture = ExtResource("5_7plkq")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
+[node name="Green" type="Parallax2D" parent="BG" unique_id=1575348636]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(10, 10)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="BG/Green" unique_id=2060592645]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(940, -1)
+texture = ExtResource("6_ckc44")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 300, 720)
+
 [node name="Label" type="Label" parent="." unique_id=2081698664]
 layout_mode = 0
 offset_top = 31.0
 offset_right = 1201.0
 offset_bottom = 119.0
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = SubResource("FontVariation_r77uv")
 theme_override_font_sizes/font_size = 64
@@ -92,9 +182,9 @@ text = "Level
 
 [node name="lvl2" type="Button" parent="." unique_id=1394035705]
 layout_mode = 0
-offset_left = 626.0
+offset_left = 633.0
 offset_top = 148.0
-offset_right = 748.0
+offset_right = 755.0
 offset_bottom = 258.0
 theme_override_fonts/font = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 32
@@ -104,80 +194,34 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_6ejck")
 text = "Level
 2"
 
-[node name="Blue" type="Parallax2D" parent="." unique_id=1639923165]
-scroll_scale = Vector2(0, 0)
-scroll_offset = Vector2(10, 10)
-repeat_size = Vector2(64, 64)
-autoscroll = Vector2(0, 20)
-
-[node name="Sprite2D" type="Sprite2D" parent="Blue" unique_id=2144456936]
-z_index = -1
-texture_filter = 1
-texture_repeat = 2
-position = Vector2(39, -1)
-texture = ExtResource("3_r77uv")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 300, 720)
-
-[node name="Yellow" type="Parallax2D" parent="." unique_id=183389166]
-scroll_scale = Vector2(0, 0)
-scroll_offset = Vector2(10, 10)
-repeat_size = Vector2(64, 64)
-autoscroll = Vector2(0, 20)
-
-[node name="Sprite2D" type="Sprite2D" parent="Yellow" unique_id=968881540]
-z_index = -1
-texture_filter = 1
-texture_repeat = 2
-position = Vector2(336, -1)
-texture = ExtResource("4_4nqmc")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 300, 720)
-
-[node name="Gray" type="Parallax2D" parent="." unique_id=887396947]
-scroll_scale = Vector2(0, 0)
-scroll_offset = Vector2(10, 10)
-repeat_size = Vector2(64, 64)
-autoscroll = Vector2(0, 20)
-
-[node name="Sprite2D" type="Sprite2D" parent="Gray" unique_id=1226085307]
-z_index = -1
-texture_filter = 1
-texture_repeat = 2
-position = Vector2(631, -1)
-texture = ExtResource("5_7plkq")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 300, 720)
-
-[node name="Green" type="Parallax2D" parent="." unique_id=85460848]
-scroll_scale = Vector2(0, 0)
-scroll_offset = Vector2(10, 10)
-repeat_size = Vector2(64, 64)
-autoscroll = Vector2(0, 20)
-
-[node name="Sprite2D" type="Sprite2D" parent="Green" unique_id=808578703]
-z_index = -1
-texture_filter = 1
-texture_repeat = 2
-position = Vector2(950, -1)
-texture = ExtResource("6_ckc44")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 300, 720)
+[node name="lvl3" type="Button" parent="." unique_id=1764224964]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 328.0
+offset_right = 534.0
+offset_bottom = 438.0
+theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rpvs4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4nqmc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6ejck")
+text = "Level
+3"
 
 [node name="Back" type="Button" parent="." unique_id=945471089]
 layout_mode = 0
-offset_left = 1079.0
-offset_top = 670.0
-offset_right = 1201.0
-offset_bottom = 719.0
+offset_left = 1072.0
+offset_top = 665.0
+offset_right = 1194.0
+offset_bottom = 714.0
 theme_override_fonts/font = ExtResource("1_3shnc")
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_7plkq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ckc44")
+theme_override_styles/hover = SubResource("StyleBoxFlat_o2xx4")
 text = "Back"
 
 [connection signal="pressed" from="lvl1" to="." method="_on_lvl_1_pressed"]
 [connection signal="pressed" from="lvl2" to="." method="_on_lvl_2_pressed"]
+[connection signal="pressed" from="lvl3" to="." method="_on_lvl_3_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
