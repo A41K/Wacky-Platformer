@@ -208,6 +208,20 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_6ejck")
 text = "Level
 3"
 
+[node name="lvl4" type="Button" parent="." unique_id=1369188490]
+layout_mode = 0
+offset_left = 633.0
+offset_top = 328.0
+offset_right = 755.0
+offset_bottom = 438.0
+theme_override_fonts/font = ExtResource("1_3shnc")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_rpvs4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4nqmc")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6ejck")
+text = "Level
+4"
+
 [node name="Back" type="Button" parent="." unique_id=945471089]
 layout_mode = 0
 offset_left = 1072.0
@@ -224,4 +238,5 @@ text = "Back"
 [connection signal="pressed" from="lvl1" to="." method="_on_lvl_1_pressed"]
 [connection signal="pressed" from="lvl2" to="." method="_on_lvl_2_pressed"]
 [connection signal="pressed" from="lvl3" to="." method="_on_lvl_3_pressed"]
+[connection signal="pressed" from="lvl4" to="." method="_on_lvl_4_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

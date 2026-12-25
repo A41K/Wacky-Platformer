@@ -19,6 +19,9 @@ func _on_lvl_2_pressed() -> void:
 func _on_lvl_3_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_3.tscn")
 
+func _on_lvl_4_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/level_4.tscn")
+
 func _mark_if_completed(button: Button, level_id: String) -> void:
 	if not SaveState.is_level_completed(level_id):
 		return

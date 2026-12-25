@@ -1,0 +1,133 @@
+[gd_scene format=4 uid="uid://cu0qans8n6scj"]
+
+[ext_resource type="Texture2D" uid="uid://bxtgleavc01y0" path="res://assets/Green.png" id="1_x7blo"]
+[ext_resource type="Texture2D" uid="uid://dh2kqlyak82d5" path="res://assets/new_atlas_texture.tres" id="2_qsmat"]
+[ext_resource type="FontFile" uid="uid://gd4hhxupcxf5" path="res://assets/BitcountGridDouble-VariableFont_CRSV,ELSH,ELXP,slnt,wght.ttf" id="3_yk4f3"]
+[ext_resource type="Script" uid="uid://eximqub7ykpa" path="res://scripts/Counter.gd" id="4_cp0rv"]
+[ext_resource type="Script" uid="uid://pqlffnmu33if" path="res://scripts/Player.gd" id="5_rr1tt"]
+[ext_resource type="Texture2D" uid="uid://sjwh7lmnb0v0" path="res://icon.svg" id="6_7ewpb"]
+[ext_resource type="TileSet" uid="uid://doa86m3gxuv2a" path="res://assets/tilemap.tres" id="7_py6g0"]
+
+[sub_resource type="FontVariation" id="FontVariation_g31h8"]
+base_font = ExtResource("3_yk4f3")
+baseline_offset = 0.19
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hy5x3"]
+size = Vector2(29, 29)
+
+[node name="Level4" type="Node2D" unique_id=1647124604]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=858113473]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(395, 139)
+repeat_size = Vector2(64, 64)
+autoscroll = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=997405091]
+z_index = -1
+texture_filter = 1
+texture_repeat = 2
+texture = ExtResource("1_x7blo")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1200, 720)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1038267759]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=620114353]
+offset_right = 115.0
+offset_bottom = 75.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer" unique_id=1214611219]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=1405921398]
+texture_filter = 1
+custom_minimum_size = Vector2(75, 75)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_qsmat")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/MarginContainer/HBoxContainer" unique_id=235349661]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_colors/font_outline_color = Color(0.16862746, 0.16862746, 0.22745098, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_g31h8")
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("4_cp0rv")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=525963028]
+z_index = 1
+position = Vector2(-248, 69)
+script = ExtResource("5_rr1tt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=162073546]
+position = Vector2(385.504, 396.504)
+scale = Vector2(0.22662501, 0.22662501)
+texture = ExtResource("6_7ewpb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1586335888]
+position = Vector2(385.508, 396.508)
+shape = SubResource("RectangleShape2D_hy5x3")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=344247926]
+position = Vector2(386, 385)
+zoom = Vector2(2.5, 2.5)
+
+[node name="CoyoteTimer" type="Timer" parent="Player" unique_id=1346864280]
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBufferTimer" type="Timer" parent="Player" unique_id=495271922]
+wait_time = 0.12
+one_shot = true
+
+[node name="Left_HeadNudge" type="RayCast2D" parent="Player" unique_id=1602809729]
+position = Vector2(378.008, 385.008)
+target_position = Vector2(0, -4)
+
+[node name="Left_HeadNudge2" type="RayCast2D" parent="Player" unique_id=1284634849]
+position = Vector2(393.008, 385.008)
+target_position = Vector2(0, -4)
+
+[node name="Right_HeadNudge" type="RayCast2D" parent="Player" unique_id=310588878]
+position = Vector2(397.008, 385.008)
+target_position = Vector2(0, -4)
+
+[node name="Right_HeadNudge2" type="RayCast2D" parent="Player" unique_id=846203552]
+position = Vector2(374.008, 385.008)
+target_position = Vector2(0, -4)
+
+[node name="Left_LedgeHop" type="RayCast2D" parent="Player" unique_id=120577389]
+position = Vector2(373.008, 406.008)
+target_position = Vector2(-4, 0)
+
+[node name="Left_LedgeHop2" type="RayCast2D" parent="Player" unique_id=540156393]
+position = Vector2(398.008, 402.008)
+target_position = Vector2(4, 0)
+
+[node name="Right_LedgeHop" type="RayCast2D" parent="Player" unique_id=681848320]
+position = Vector2(398.008, 406.008)
+target_position = Vector2(4, 0)
+
+[node name="Right_LedgeHop2" type="RayCast2D" parent="Player" unique_id=1414967614]
+position = Vector2(373.008, 402.008)
+target_position = Vector2(-4, 0)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1945285994]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAFAB4AAQARAAQAAAAGAB4AAQASAAQAAAAHAB4AAQASAAQAAAAIAB4AAQASAAQAAAAJAB4AAQASAAQAAAAKAB4AAQASAAQAAAALAB4AAQATAAQAAAALACAAAQATAAYAAAAFACAAAQARAAYAAAAGACAAAQASAAYAAAAHACAAAQASAAYAAAAIACAAAQASAAYAAAAJACAAAQASAAYAAAAKACAAAQASAAYAAAAGAB8AAQASAAUAAAAHAB8AAQASAAUAAAAIAB8AAQASAAUAAAAJAB8AAQASAAUAAAAKAB8AAQASAAUAAAALAB8AAQATAAUAAAAFAB8AAQARAAUAAAATAB4AAQARAAQAAAATAB8AAQARAAUAAAATACAAAQARAAYAAAAUAB4AAQASAAQAAAAUAB8AAQASAAUAAAAUACAAAQASAAYAAAAVAB4AAQASAAQAAAAVAB8AAQASAAUAAAAVACAAAQASAAYAAAAWAB4AAQASAAQAAAAWAB8AAQASAAUAAAAWACAAAQASAAYAAAAXAB4AAQATAAQAAAAXAB8AAQATAAUAAAAXACAAAQATAAYAAAA=")
+tile_set = ExtResource("7_py6g0")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=80949637]
+texture_filter = 1
+tile_set = ExtResource("7_py6g0")
