@@ -620,7 +620,7 @@ position = Vector2(-352, 298)
 script = ExtResource("7_ne2mo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallJump/WallStick" unique_id=387809353]
-position = Vector2(-21, 14)
+position = Vector2(-22, 14)
 shape = SubResource("RectangleShape2D_6cvei")
 
 [node name="WallStick2" type="Area2D" parent="WallJump" unique_id=382872033]
@@ -628,7 +628,7 @@ position = Vector2(-297, 250)
 script = ExtResource("7_ne2mo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallJump/WallStick2" unique_id=462091648]
-position = Vector2(-18, 14)
+position = Vector2(-17, 14)
 shape = SubResource("RectangleShape2D_6cvei")
 
 [node name="WallStick3" type="Area2D" parent="WallJump" unique_id=202579513]
@@ -636,7 +636,7 @@ position = Vector2(520, 298)
 script = ExtResource("7_ne2mo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallJump/WallStick3" unique_id=263689869]
-position = Vector2(-23, 14)
+position = Vector2(-19, 14)
 shape = SubResource("RectangleShape2D_6cvei")
 
 [node name="WallStick4" type="Area2D" parent="WallJump" unique_id=1266165210]
@@ -644,7 +644,7 @@ position = Vector2(468, 266)
 script = ExtResource("7_ne2mo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallJump/WallStick4" unique_id=959840411]
-position = Vector2(-23, 6)
+position = Vector2(-26, 6)
 shape = SubResource("RectangleShape2D_fldb1")
 
 [node name="WallStick5" type="Area2D" parent="WallJump" unique_id=2110677232]
@@ -652,7 +652,7 @@ position = Vector2(777, 282)
 script = ExtResource("7_ne2mo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallJump/WallStick5" unique_id=554100144]
-position = Vector2(-24, -2)
+position = Vector2(-19, -2)
 shape = SubResource("RectangleShape2D_6cvei")
 
 [node name="WallStick6" type="Area2D" parent="WallJump" unique_id=579846683]
@@ -660,7 +660,7 @@ position = Vector2(706, 314)
 script = ExtResource("7_ne2mo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallJump/WallStick6" unique_id=877788975]
-position = Vector2(-19, 6)
+position = Vector2(-23, 6)
 shape = SubResource("RectangleShape2D_k6a82")
 
 [node name="DeathZone" type="Node" parent="." unique_id=1558634198]
@@ -927,6 +927,7 @@ script = ExtResource("11_g2hoc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Apples/Apple8" unique_id=743873544]
 texture_filter = 1
+position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_igmy8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Apples/Apple8" unique_id=2068521748]

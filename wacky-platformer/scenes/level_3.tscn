@@ -44,7 +44,7 @@ size = Vector2(105.0625, 15)
 size = Vector2(103.25781, 15)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcx5n"]
-size = Vector2(20, 48)
+size = Vector2(13.5, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p3r0x"]
 size = Vector2(20, 64)
@@ -570,7 +570,7 @@ position = Vector2(425, 378)
 script = ExtResource("9_ha73p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallStick/WallStick" unique_id=1801866241]
-position = Vector2(-22, 15)
+position = Vector2(-21, 14)
 shape = SubResource("RectangleShape2D_vcx5n")
 
 [node name="WallStick2" type="Area2D" parent="WallStick" unique_id=208229280]
@@ -578,7 +578,7 @@ position = Vector2(371, 330)
 script = ExtResource("9_ha73p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallStick/WallStick2" unique_id=1445577251]
-position = Vector2(-22, -2)
+position = Vector2(-23, -2)
 shape = SubResource("RectangleShape2D_vcx5n")
 
 [node name="WallStick3" type="Area2D" parent="WallStick" unique_id=1800547978]
@@ -586,7 +586,7 @@ position = Vector2(422, 234)
 script = ExtResource("9_ha73p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallStick/WallStick3" unique_id=1697747082]
-position = Vector2(-21, 14)
+position = Vector2(-18.25, 14)
 shape = SubResource("RectangleShape2D_vcx5n")
 
 [node name="WallStick4" type="Area2D" parent="WallStick" unique_id=1755126045]
@@ -594,7 +594,7 @@ position = Vector2(825, 250)
 script = ExtResource("9_ha73p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallStick/WallStick4" unique_id=1226067582]
-position = Vector2(10, 6)
+position = Vector2(13, 6)
 shape = SubResource("RectangleShape2D_p3r0x")
 
 [node name="WallStick5" type="Area2D" parent="WallStick" unique_id=464116263]
@@ -610,7 +610,7 @@ position = Vector2(45, 141)
 script = ExtResource("9_ha73p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WallStick/WallStick6" unique_id=552016177]
-position = Vector2(-59, 27)
+position = Vector2(-58, 27)
 shape = SubResource("RectangleShape2D_vcx5n")
 
 [node name="WallStick7" type="Area2D" parent="WallStick" unique_id=1418482804]

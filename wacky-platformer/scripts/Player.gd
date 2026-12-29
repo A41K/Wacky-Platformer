@@ -14,44 +14,53 @@ const GROUND_ACCEL: float = 1700.0
 const GROUND_FRICTION: float = 1900.0
 const AIR_ACCEL: float = 1200.0
 const AIR_FRICTION: float = 450.0
-const TURN_MULT: float = 1.6 
+const TURN_MULT: float = 1.6
 
 var jump_height: float = -275.0
 const GRAVITY_UP: float = 840.0
 const GRAVITY_DOWN: float = 1150.0
 const MAX_FALL_SPEED: float = 420.0
-const JUMP_CUT_MULT: float = 2.4 
+const JUMP_CUT_MULT: float = 2.4
 const APEX_THRESHOLD: float = 45.0
-const APEX_GRAVITY_MULT: float = 0.55 
+const APEX_GRAVITY_MULT: float = 0.55
 const COYOTE_TIME: float = 0.1
 const JUMP_BUFFER_TIME: float = 0.12
 
+const CLING_SPEED: float = 120.0
+const CLING_ACCEL: float = 1000.0
+const CLING_FRICTION: float = 1400.0
+const CLING_REJOIN_TIME: float = 0.25
+const CLING_JUMP_SPEED: float = 180.0
+
+const ROOF_SPEED: float = 140.0
+const ROOF_ACCEL: float = 1100.0
+const ROOF_FRICTION: float = 1500.0
+const ROOF_PULL_SPEED: float = 40.0
+const ROOF_PULL_ACCEL: float = 1500.0
+const ROOF_DROP_SPEED: float = 40.0
+
 const WALL_CHECK_DISTANCE: float = 2.0
-const WALL_CLING_SPEED: float = 6.0 
-const WALL_SLIDE_SPEED: float = 40.0 
-const WALL_CLING_TIME: float = 0.2 
-const WALL_RAMP_TIME: float = 0.8 
-const WALL_GRAB_DECEL: float = 2000.0 
-const WALL_PRESS_SPEED: float = 40.0 
-const WALL_PRESS_ACCEL: float = 1200.0
-const WALL_HOLD_GRACE: float = 0.12 
 const WALL_JUMP_PUSH: float = 210.0
-const WALL_JUMP_LOCK: float = 0.18 
+const WALL_JUMP_LOCK: float = 0.18
 const WALL_COYOTE_TIME: float = 0.1
 
 var spawn_position: Vector2
 var is_wall_sticking: bool = false
-var wall_zone_count: int = 0 
+var is_roof_sticking: bool = false
+var wall_zone_count: int = 0
+var roof_zone_count: int = 0
 var wall_normal_x: float = 0.0
 
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 var wall_coyote: float = 0.0
-var wall_hold: float = 0.0
-var wall_time: float = 0.0
 var wall_jump_lock: float = 0.0
+var cling_cooldown: float = 0.0
+var ledge_hop_used: bool = false
 
 var _wall_probe: KinematicCollision2D = KinematicCollision2D.new()
+var _up_action: StringName = &"up" if InputMap.has_action("up") else &"ui_up"
+var _down_action: StringName = &"down" if InputMap.has_action("down") else &"ui_down"
 
 
 func _ready() -> void:
@@ -69,21 +78,26 @@ func respawn() -> void:
 	global_position = GameController.get_respawn_point(spawn_position)
 	velocity = Vector2.ZERO
 	is_wall_sticking = false
+	is_roof_sticking = false
 	coyote_timer = 0.0
 	jump_buffer_timer = 0.0
 	wall_coyote = 0.0
-	wall_hold = 0.0
-	wall_time = 0.0
 	wall_jump_lock = 0.0
+	cling_cooldown = 0.0
+	ledge_hop_used = false
 
 
 func _physics_process(delta: float) -> void:
 	var x_input: float = Input.get_axis("left", "right")
+	var y_input: float = Input.get_axis(_up_action, _down_action)
 	var on_floor: bool = is_on_floor()
 
 	coyote_timer = COYOTE_TIME if on_floor else maxf(coyote_timer - delta, 0.0)
+	if on_floor:
+		ledge_hop_used = false
 	jump_buffer_timer = maxf(jump_buffer_timer - delta, 0.0)
 	wall_jump_lock = maxf(wall_jump_lock - delta, 0.0)
+	cling_cooldown = maxf(cling_cooldown - delta, 0.0)
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer_timer = JUMP_BUFFER_TIME
 
@@ -94,35 +108,65 @@ func _physics_process(delta: float) -> void:
 	else:
 		wall_coyote = maxf(wall_coyote - delta, 0.0)
 
-	var pressing_wall: bool = wall_dir != 0 and signf(x_input) == float(wall_dir)
-	wall_hold = WALL_HOLD_GRACE if pressing_wall else maxf(wall_hold - delta, 0.0)
-	is_wall_sticking = wall_dir != 0 and not on_floor and velocity.y >= 0.0 and wall_hold > 0.0
+	var can_stick: bool = cling_cooldown <= 0.0 and (not on_floor or y_input < 0.0)
+	is_wall_sticking = wall_zone_count > 0 and can_stick
+	is_roof_sticking = roof_zone_count > 0 and can_stick and not is_wall_sticking
+
+	if is_roof_sticking and y_input > 0.5:
+		is_roof_sticking = false
+		cling_cooldown = CLING_REJOIN_TIME
 
 	if is_wall_sticking:
-		_wall_slide(delta, wall_dir)
+		_cling_move(delta, Vector2(x_input, y_input))
+	elif is_roof_sticking:
+		_roof_move(delta, x_input)
 	else:
-		wall_time = 0.0
 		_move_horizontal(delta, x_input, on_floor)
 		_apply_gravity(delta)
 
 	if jump_buffer_timer > 0.0:
-		if on_floor or coyote_timer > 0.0:
+		if is_roof_sticking:
+			velocity.y = ROOF_DROP_SPEED
+			velocity.x = x_input * CLING_JUMP_SPEED
+			jump_buffer_timer = 0.0
+			cling_cooldown = CLING_REJOIN_TIME
+			is_roof_sticking = false
+		elif on_floor or coyote_timer > 0.0:
 			velocity.y = jump_height
 			jump_buffer_timer = 0.0
 			coyote_timer = 0.0
+			cling_cooldown = CLING_REJOIN_TIME
 		elif wall_coyote > 0.0:
 			velocity.y = jump_height
 			velocity.x = wall_normal_x * WALL_JUMP_PUSH
 			wall_jump_lock = WALL_JUMP_LOCK
 			jump_buffer_timer = 0.0
 			wall_coyote = 0.0
-			wall_hold = 0.0
+			cling_cooldown = CLING_REJOIN_TIME
+			is_wall_sticking = false
+		elif is_wall_sticking:
+			velocity.y = jump_height
+			velocity.x = x_input * CLING_JUMP_SPEED
+			jump_buffer_timer = 0.0
+			cling_cooldown = CLING_REJOIN_TIME
 			is_wall_sticking = false
 
 	_head_nudge()
 	_ledge_hop(x_input)
 
 	move_and_slide()
+
+
+func _cling_move(delta: float, input_dir: Vector2) -> void:
+	var dir: Vector2 = input_dir.limit_length(1.0)
+	var rate: float = CLING_ACCEL if dir != Vector2.ZERO else CLING_FRICTION
+	velocity = velocity.move_toward(dir * CLING_SPEED, rate * delta)
+
+
+func _roof_move(delta: float, x_input: float) -> void:
+	var rate: float = ROOF_ACCEL if x_input != 0.0 else ROOF_FRICTION
+	velocity.x = move_toward(velocity.x, x_input * ROOF_SPEED, rate * delta)
+	velocity.y = move_toward(velocity.y, -ROOF_PULL_SPEED, ROOF_PULL_ACCEL * delta)
 
 
 func _move_horizontal(delta: float, x_input: float, on_floor: bool) -> void:
@@ -149,14 +193,6 @@ func _apply_gravity(delta: float) -> void:
 	if absf(velocity.y) < APEX_THRESHOLD and Input.is_action_pressed("jump"):
 		g *= APEX_GRAVITY_MULT
 	velocity.y = minf(velocity.y + g * delta, MAX_FALL_SPEED)
-
-
-func _wall_slide(delta: float, wall_dir: int) -> void:
-	wall_time += delta
-	var ramp: float = smoothstep(0.0, WALL_RAMP_TIME, wall_time - WALL_CLING_TIME)
-	var target_fall: float = lerpf(WALL_CLING_SPEED, WALL_SLIDE_SPEED, ramp)
-	velocity.y = move_toward(velocity.y, target_fall, WALL_GRAB_DECEL * delta)
-	velocity.x = move_toward(velocity.x, float(wall_dir) * WALL_PRESS_SPEED, WALL_PRESS_ACCEL * delta)
 
 
 func _detect_wall(x_input: float, on_floor: bool) -> int:
@@ -191,14 +227,18 @@ func _head_nudge() -> void:
 
 
 func _ledge_hop(x_input: float) -> void:
+	if ledge_hop_used or is_wall_sticking or is_roof_sticking:
+		return
 	if velocity.y <= -30.0 or absf(velocity.x) <= 5.0:
 		return
 	if signf(x_input) != signf(velocity.x):
 		return
 	if velocity.x < 0.0 and _hit(left_ledge_hop) and not _hit(left_ledge_hop2):
 		velocity.y = jump_height / 3.25
+		ledge_hop_used = true
 	elif velocity.x > 0.0 and _hit(right_ledge_hop) and not _hit(right_ledge_hop2):
 		velocity.y = jump_height / 3.25
+		ledge_hop_used = true
 
 
 func _hit(ray: RayCast2D) -> bool:

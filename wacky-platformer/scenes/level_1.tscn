@@ -1220,7 +1220,7 @@ position = Vector2(631, 345)
 script = ExtResource("12_go7sj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall Stick/WallStick" unique_id=1413820231]
-position = Vector2(-4, 14)
+position = Vector2(-2, 15)
 shape = SubResource("RectangleShape2D_njqwk")
 
 [node name="WallStick2" type="Area2D" parent="Wall Stick" unique_id=332297250]
@@ -1228,7 +1228,7 @@ position = Vector2(629, 347)
 script = ExtResource("12_go7sj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall Stick/WallStick2" unique_id=1574992674]
-position = Vector2(-73, -35)
+position = Vector2(-75, -35)
 shape = SubResource("RectangleShape2D_njqwk")
 
 [node name="WallStick3" type="Area2D" parent="Wall Stick" unique_id=257380231]
@@ -1236,7 +1236,7 @@ position = Vector2(631, 345)
 script = ExtResource("12_go7sj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall Stick/WallStick3" unique_id=1718976651]
-position = Vector2(-331, -128)
+position = Vector2(-333, -129)
 shape = SubResource("RectangleShape2D_njqwk")
 
 [node name="WallStick4" type="Area2D" parent="Wall Stick" unique_id=117909053]
@@ -1244,7 +1244,7 @@ position = Vector2(687, 264)
 script = ExtResource("12_go7sj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Wall Stick/WallStick4" unique_id=1082541266]
-position = Vector2(-331, -120)
+position = Vector2(-329, -120)
 shape = SubResource("RectangleShape2D_7nomh")
 
 [node name="Spikes" type="Node" parent="." unique_id=711802749]
